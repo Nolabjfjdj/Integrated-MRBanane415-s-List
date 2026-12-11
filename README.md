@@ -1,6 +1,6 @@
 # Integrated MRBanane415's List
 
-A Geode mod that displays the personal Geometry Dash lists managed on [MRBANANE415'S LIST](https://mrbanane415slist.vercel.app).
+A Geode mod that displays the personal Geometry Dash lists managed on [MRBANANE415'S LIST](https://mrbanane415gd.vercel.app).
 
 ## Tabs
 
@@ -14,7 +14,7 @@ The mod retrieves level IDs from the website API and asks Geometry Dash to load 
 
 The mod reads:
 
-`https://mrbanane415slist.vercel.app/api/integrated-list`
+`https://mrbanane415gd.vercel.app/api/integrated-list`
 
 ## Logo
 
