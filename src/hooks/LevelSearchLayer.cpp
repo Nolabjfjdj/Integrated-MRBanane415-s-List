@@ -1,6 +1,7 @@
 #include "../IntegratedMRBanane415List.hpp"
 #include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/modify/LevelSearchLayer.hpp>
+#include <Geode/ui/BasedButtonSprite.hpp>
 
 using namespace geode::prelude;
 
