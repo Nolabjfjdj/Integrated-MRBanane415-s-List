@@ -68,7 +68,8 @@ jobs:
             exit 0
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; skipping."
+            gh release edit "$TAG" --title "Integrated MRBanane415's List $TAG" --notes-file changelog.md
+            echo "Updated release notes for $TAG."
             exit 0
           fi
           PACKAGE="$(find release -type f -name '*.geode' -print -quit)"
