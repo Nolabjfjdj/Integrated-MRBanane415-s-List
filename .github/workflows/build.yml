@@ -63,6 +63,10 @@ jobs:
           VERSION="$(python3 -c 'import json; print(json.load(open("mod.json"))["version"])')"
           TAG="${VERSION#v}"
           TAG="v${TAG}"
+          if ! grep -Fq "## $TAG" changelog.md; then
+            echo "No changelog entry for $TAG; skipping release."
+            exit 0
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; skipping."
             exit 0
