@@ -17,6 +17,7 @@
       "resources/*.vert"
     ],
     "sprites": [
+      "logo.png",
       "resources/*.png"
     ]
   },
