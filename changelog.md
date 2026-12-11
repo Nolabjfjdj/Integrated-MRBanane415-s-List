@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.3
+- Added automatic GitHub Releases update checks.
+- Added the "Check for updates" setting, enabled by default.
+- Added an automatic GitHub Release containing one merged multi-platform .geode package for each new mod version.
+
 ## v0.1.2
 - Reduced the size of the Objectifs, Hardest, and Hardest All tab buttons.
 - Renamed the "Mes Hardest" tab to "Hardest".
