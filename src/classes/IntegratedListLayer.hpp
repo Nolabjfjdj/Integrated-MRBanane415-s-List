@@ -24,9 +24,6 @@ protected:
     cocos2d::CCLabelBMFont* m_tabLabel = nullptr;
     cocos2d::CCMenuItemSpriteExtra* m_prevButton = nullptr;
     cocos2d::CCMenuItemSpriteExtra* m_nextButton = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_objectivesButton = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_hardestButton = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_hardestAllButton = nullptr;
     LoadingCircle* m_loadingCircle = nullptr;
     std::vector<std::string> m_objectives;
     std::vector<std::string> m_hardest;
