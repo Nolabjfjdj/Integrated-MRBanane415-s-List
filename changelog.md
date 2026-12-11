@@ -1,0 +1,12 @@
+# Changelog
+
+## v0.1.2
+- Reduced the size of the Objectifs, Hardest, and Hardest All tab buttons.
+- Renamed the "Mes Hardest" tab to "Hardest".
+- Moved the level count away from the refresh button.
+- Raised the page title and header labels above the level table so they remain visible.
+
+## v0.1.1
+- Fixed the page title being hidden by the level table.
+- Improved the spacing and visibility of the list tabs.
+- Adjusted the list area layout.
