@@ -5,7 +5,7 @@
 #include <vector>
 
 namespace IntegratedMRBanane415List {
-    inline constexpr char API_URL[] = "https://mrbanane415slist.vercel.app/api/integrated-list";
+    inline constexpr char API_URL[] = "https://mrbanane415gd.vercel.app/api/integrated-list";
 
     enum class Tab {
         Objectives,
