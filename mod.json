@@ -1,0 +1,33 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "android": "2.2091",
+    "win": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "version": "v0.1.0",
+  "id": "mrbanane415.integrated_list",
+  "name": "Integrated MRBanane415's List",
+  "developer": "MRBanane415",
+  "description": "Displays MRBanane415's Geometry Dash objectives and hardest lists in-game.",
+  "resources": {
+    "files": [
+      "resources/*.frag",
+      "resources/*.vert"
+    ],
+    "sprites": [
+      "resources/*.png"
+    ]
+  },
+  "links": {
+    "source": "https://github.com/Nolabjfjdj/Integrated-MRBanane415-s-List",
+    "homepage": "https://mrbanane415slist.vercel.app"
+  },
+  "tags": [
+    "content",
+    "enhancement",
+    "interface",
+    "utility"
+  ]
+}
