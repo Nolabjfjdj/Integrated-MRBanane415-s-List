@@ -1,5 +1,4 @@
 #include "IntegratedListLayer.hpp"
-#include <Geode/binding/AppDelegate.hpp>
 #include <Geode/binding/CustomListView.hpp>
 #include <Geode/binding/GameLevelManager.hpp>
 #include <Geode/binding/GJListLayer.hpp>
@@ -23,7 +22,6 @@ IntegratedListLayer* IntegratedListLayer::create() {
 
 CCScene* IntegratedListLayer::scene() {
     auto scene = CCScene::create();
-    AppDelegate::get()->m_runningScene = scene;
     scene->addChild(IntegratedListLayer::create());
     return scene;
 }
