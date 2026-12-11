@@ -8,7 +8,8 @@ class $modify(MRBanane415LevelSearchLayer, LevelSearchLayer) {
     bool init(int searchType) {
         if (!LevelSearchLayer::init(searchType)) return false;
 
-        auto icon = CCSprite::createWithSpriteFrameName("GJ_starsIcon_001.png");
+        auto icon = CCSprite::create("logo.png"_spr);
+        if (!icon) icon = CCSprite::createWithSpriteFrameName("GJ_starsIcon_001.png");
         if (!icon) return true;
         icon->setScale(0.85f);
 
