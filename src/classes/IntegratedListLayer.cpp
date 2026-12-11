@@ -6,6 +6,7 @@
 #include <Geode/binding/LoadingCircle.hpp>
 #include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <jasmine/search.hpp>
+#include <algorithm>
 
 using namespace geode::prelude;
 
@@ -93,20 +94,7 @@ bool IntegratedListLayer::init() {
     refresh->setPosition({ winSize.width - 24.0f, winSize.height - 24.0f });
     menu->addChild(refresh);
 
-    auto makeTabButton = [this, menu](const char* text, float x, SEL_MenuHandler selector) {
-        auto label = CCLabelBMFont::create(text, "goldFont.fnt");
-        label->setScale(0.55f);
-        auto button = CCMenuItemLabel::create(label, this, selector);
-        button->setPosition({ x, 34.0f });
-        menu->addChild(button);
-        return button;
-    };
-
     auto center = winSize.width / 2.0f;
-    m_objectivesButton = static_cast<CCMenuItemSpriteExtra*>(nullptr);
-    m_hardestButton = static_cast<CCMenuItemSpriteExtra*>(nullptr);
-    m_hardestAllButton = static_cast<CCMenuItemSpriteExtra*>(nullptr);
-
     auto objectivesLabel = CCLabelBMFont::create("Objectifs", "goldFont.fnt");
     objectivesLabel->setScale(0.55f);
     auto objectivesButton = CCMenuItemLabel::create(objectivesLabel, this, menu_selector(IntegratedListLayer::onObjectives));
