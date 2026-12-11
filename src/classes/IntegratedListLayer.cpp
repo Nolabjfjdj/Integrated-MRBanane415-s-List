@@ -5,6 +5,7 @@
 #include <Geode/binding/GJListLayer.hpp>
 #include <Geode/binding/LoadingCircle.hpp>
 #include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
+#include <Geode/ui/BasedButtonSprite.hpp>
 #include <jasmine/search.hpp>
 #include <algorithm>
 
