@@ -1,5 +1,6 @@
 #include "IntegratedMRBanane415List.hpp"
 #include "classes/IntegratedListLayer.hpp"
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 
 using namespace geode::prelude;
 
