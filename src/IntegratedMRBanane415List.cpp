@@ -53,7 +53,7 @@ namespace {
 
                 createQuickPopup(
                     "Integrated List update",
-                    fmt::format("A new version is available: <cy>{}</c>.\nYou are using <cr>{}</c>.", remoteTag, Mod::get()->getVersion()),
+                    fmt::format("A new version is available: <cy>{}</c>.\nYou are using <cr>{}.{}.{} </c>.", remoteTag, Mod::get()->getVersion().getMajor(), Mod::get()->getVersion().getMinor(), Mod::get()->getVersion().getPatch()),
                     "Later",
                     "Open release",
                     [releaseUrl](auto, bool openRelease) {
