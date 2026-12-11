@@ -18,7 +18,7 @@ The mod reads:
 
 ## Logo
 
-The button currently uses a built-in Geometry Dash icon as a temporary placeholder. The custom button sprite will be placed at `resources/logo.png` and registered through the `resources/*.png` sprite pattern.
+Add your image as `logo.png` at the repository root. Geode uses that same file as the mod logo and as the button sprite. A built-in Geometry Dash icon remains as a fallback until the file is added.
 
 ## Build
 
