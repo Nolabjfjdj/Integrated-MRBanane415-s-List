@@ -6,7 +6,7 @@
     "mac": "2.2091",
     "ios": "2.2091"
   },
-  "version": "v0.1.2",
+  "version": "v0.1.3",
   "id": "mrbanane415.integrated_list",
   "name": "Integrated MRBanane415's List",
   "developer": "MRBanane415",
@@ -33,5 +33,13 @@
   ],
   "dependencies": {
     "geode.node-ids": ">=v1.9.0"
+  },
+  "settings": {
+    "check-for-updates": {
+      "type": "bool",
+      "default": true,
+      "name": "Check for updates",
+      "description": "Automatically check GitHub Releases for new versions when the game starts."
+    }
   }
 }
