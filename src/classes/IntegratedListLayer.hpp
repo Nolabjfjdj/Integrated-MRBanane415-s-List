@@ -1,8 +1,11 @@
 #pragma once
 
+#include <Geode/Geode.hpp>
 #include "../IntegratedMRBanane415List.hpp"
 #include <Geode/binding/LevelManagerDelegate.hpp>
 #include <Geode/utils/web.hpp>
+#include <vector>
+#include <string>
 
 class IntegratedListLayer : public cocos2d::CCLayer, public LevelManagerDelegate {
 public:
@@ -22,8 +25,8 @@ protected:
     cocos2d::CCLabelBMFont* m_countLabel = nullptr;
     cocos2d::CCLabelBMFont* m_pageLabel = nullptr;
     cocos2d::CCLabelBMFont* m_tabLabel = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_prevButton = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_nextButton = nullptr;
+    CCMenuItemSpriteExtra* m_prevButton = nullptr;
+    CCMenuItemSpriteExtra* m_nextButton = nullptr;
     LoadingCircle* m_loadingCircle = nullptr;
     std::vector<std::string> m_objectives;
     std::vector<std::string> m_hardest;
