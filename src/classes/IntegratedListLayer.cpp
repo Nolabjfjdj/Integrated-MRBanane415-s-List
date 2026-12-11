@@ -54,18 +54,18 @@ bool IntegratedListLayer::init() {
     auto title = CCLabelBMFont::create("MRBANANE415'S LIST", "goldFont.fnt");
     title->setScale(0.8f);
     title->setPosition({ winSize.width / 2.0f, winSize.height - 20.0f });
-    addChild(title);
+    addChild(title, 5);
 
     m_tabLabel = CCLabelBMFont::create("Objectifs", "bigFont.fnt");
-    m_tabLabel->setScale(0.65f);
+    m_tabLabel->setScale(0.55f);
     m_tabLabel->setPosition({ winSize.width / 2.0f, winSize.height - 48.0f });
-    addChild(m_tabLabel);
+    addChild(m_tabLabel, 5);
 
     m_countLabel = CCLabelBMFont::create("", "goldFont.fnt");
     m_countLabel->setAnchorPoint({ 1.0f, 1.0f });
     m_countLabel->setScale(0.55f);
-    m_countLabel->setPosition({ winSize.width - 8.0f, winSize.height - 4.0f });
-    addChild(m_countLabel);
+    m_countLabel->setPosition({ winSize.width - 52.0f, winSize.height - 5.0f });
+    addChild(m_countLabel, 5);
 
     auto list = GJListLayer::create(nullptr, "", { 0, 0, 0, 180 }, 356.0f, 190.0f, 0);
     list->setPosition({ (winSize.width - list->getContentSize().width) / 2.0f, 45.0f });
@@ -95,19 +95,19 @@ bool IntegratedListLayer::init() {
 
     auto center = winSize.width / 2.0f;
     auto objectivesLabel = CCLabelBMFont::create("Objectifs", "goldFont.fnt");
-    objectivesLabel->setScale(0.68f);
+    objectivesLabel->setScale(0.55f);
     auto objectivesButton = CCMenuItemSpriteExtra::create(objectivesLabel, this, menu_selector(IntegratedListLayer::onObjectives));
     objectivesButton->setPosition({ center - 105.0f, 45.0f });
     menu->addChild(objectivesButton);
 
-    auto hardestLabel = CCLabelBMFont::create("Mes Hardest", "goldFont.fnt");
-    hardestLabel->setScale(0.68f);
+    auto hardestLabel = CCLabelBMFont::create("Hardest", "goldFont.fnt");
+    hardestLabel->setScale(0.55f);
     auto hardestButton = CCMenuItemSpriteExtra::create(hardestLabel, this, menu_selector(IntegratedListLayer::onHardest));
     hardestButton->setPosition({ center, 45.0f });
     menu->addChild(hardestButton);
 
     auto hardestAllLabel = CCLabelBMFont::create("Hardest All", "goldFont.fnt");
-    hardestAllLabel->setScale(0.68f);
+    hardestAllLabel->setScale(0.55f);
     auto hardestAllButton = CCMenuItemSpriteExtra::create(hardestAllLabel, this, menu_selector(IntegratedListLayer::onHardestAll));
     hardestAllButton->setPosition({ center + 105.0f, 45.0f });
     menu->addChild(hardestAllButton);
@@ -182,7 +182,7 @@ void IntegratedListLayer::setTab(IntegratedMRBanane415List::Tab tab) {
     m_page = 0;
     updateTabButtons();
     if (m_tab == IntegratedMRBanane415List::Tab::Objectives) m_tabLabel->setString("Objectifs");
-    if (m_tab == IntegratedMRBanane415List::Tab::Hardest) m_tabLabel->setString("Mes Hardest");
+    if (m_tab == IntegratedMRBanane415List::Tab::Hardest) m_tabLabel->setString("Hardest");
     if (m_tab == IntegratedMRBanane415List::Tab::HardestAll) m_tabLabel->setString("Hardest All");
     populateList();
 }
