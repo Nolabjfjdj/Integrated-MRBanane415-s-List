@@ -19,11 +19,11 @@ class $modify(IntegratedListLevelCell, LevelCell) {
         auto found = IntegratedListProgress::ranks.find(id);
         if (found == IntegratedListProgress::ranks.end()) return;
 
-        auto progress = level->getNormalPercent();
-        auto label = CCLabelBMFont::create(
-            fmt::format("#{}  {}%", found->second, progress).c_str(),
-            "bigFont.fnt"
-        );
+        auto websiteProgress = IntegratedListProgress::progress.find(id);
+        auto labelText = websiteProgress != IntegratedListProgress::progress.end()
+            ? fmt::format("#{}  {}%", found->second, websiteProgress->second)
+            : fmt::format("#{}", found->second);
+        auto label = CCLabelBMFont::create(labelText.c_str(), "bigFont.fnt");
         label->setID("integrated-list-progress");
         label->setAnchorPoint({ 1.0f, 0.5f });
         label->setScale(0.36f);
