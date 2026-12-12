@@ -1,0 +1,33 @@
+#include "IntegratedListProgress.hpp"
+#include <Geode/modify/LevelCell.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
+#include <Geode/cocos/label_nodes/CCLabelBMFont.h>
+
+using namespace geode::prelude;
+
+class $modify(IntegratedListLevelCell, LevelCell) {
+    void loadFromLevel(GJGameLevel* level) {
+        LevelCell::loadFromLevel(level);
+
+        if (!IntegratedListProgress::active || !level) return;
+
+        if (auto oldLabel = getChildByID("integrated-list-progress")) {
+            oldLabel->removeFromParentAndCleanup(true);
+        }
+
+        auto id = level->m_levelID;
+        auto found = IntegratedListProgress::ranks.find(id);
+        if (found == IntegratedListProgress::ranks.end()) return;
+
+        auto progress = level->getNormalPercent();
+        auto label = CCLabelBMFont::create(
+            fmt::format("#{}  {}%", found->second, progress).c_str(),
+            "bigFont.fnt"
+        );
+        label->setID("integrated-list-progress");
+        label->setAnchorPoint({ 1.0f, 0.5f });
+        label->setScale(0.36f);
+        label->setPosition({ getContentSize().width - 8.0f, getContentSize().height / 2.0f });
+        addChild(label, 100);
+    }
+};
