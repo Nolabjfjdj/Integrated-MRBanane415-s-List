@@ -1,7 +1,6 @@
-#include "IntegratedListProgress.hpp"
+#include "../IntegratedListProgress.hpp"
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
-#include <Geode/cocos/label_nodes/CCLabelBMFont.h>
 
 using namespace geode::prelude;
 
@@ -15,7 +14,7 @@ class $modify(IntegratedListLevelCell, LevelCell) {
             oldLabel->removeFromParentAndCleanup(true);
         }
 
-        auto id = level->m_levelID;
+        auto id = level->m_levelID.random - level->m_levelID.seed;
         auto found = IntegratedListProgress::ranks.find(id);
         if (found == IntegratedListProgress::ranks.end()) return;
 
