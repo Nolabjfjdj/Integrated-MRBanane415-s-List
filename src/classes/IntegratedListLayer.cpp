@@ -58,7 +58,7 @@ bool IntegratedListLayer::init() {
 
     m_tabLabel = CCLabelBMFont::create("Objectifs", "bigFont.fnt");
     m_tabLabel->setScale(0.55f);
-    m_tabLabel->setPosition({ winSize.width / 2.0f, winSize.height - 48.0f });
+    m_tabLabel->setPosition({ winSize.width / 2.0f, winSize.height - 40.0f });
     addChild(m_tabLabel, 5);
 
     m_countLabel = CCLabelBMFont::create("", "goldFont.fnt");
