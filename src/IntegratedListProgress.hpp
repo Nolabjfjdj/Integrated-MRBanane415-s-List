@@ -5,5 +5,5 @@
 namespace IntegratedListProgress {
     inline bool active = false;
     inline std::unordered_map<int, int> ranks;
-    inline std::unordered_map<int, int> progress;
+    inline std::unordered_map<int, double> progress;
 }
