@@ -5,7 +5,7 @@ A Geode mod that displays the personal Geometry Dash lists managed on [MRBANANE4
 ## Tabs
 
 - **Objectifs**: levels added from the website admin panel. This tab opens by default.
-- **Mes Hardest**: levels marked as completed at 100% on the website, in the configured hardest order.
+- **Hardest**: levels marked as completed at 100% on the website, in the configured hardest order.
 - **Hardest All**: every level recorded on the website, in its configured order.
 
 The mod retrieves level IDs from the website API and asks Geometry Dash to load the actual online levels.
