@@ -1,8 +1,10 @@
 #include "IntegratedListLayer.hpp"
+#include "IntegratedListProgress.hpp"
 #include <Geode/binding/CustomListView.hpp>
 #include <Geode/binding/GameLevelManager.hpp>
 #include <Geode/binding/GJListLayer.hpp>
 #include <Geode/binding/LoadingCircle.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/ui/BasedButtonSprite.hpp>
 #include <jasmine/search.hpp>
@@ -37,7 +39,7 @@ bool IntegratedListLayer::init() {
     background->setScaleX((winSize.width + 10.0f) / background->getTextureRect().size.width);
     background->setScaleY((winSize.height + 10.0f) / background->getTextureRect().size.height);
     background->setPosition({ -5.0f, -5.0f });
-    background->setColor({ 35, 38, 48 });
+    background->setColor({ 255, 220, 80 });
     addChild(background);
 
     auto cornerLeft = CCSprite::createWithSpriteFrameName("gauntletCorner_001.png");
@@ -67,7 +69,7 @@ bool IntegratedListLayer::init() {
     m_countLabel->setPosition({ winSize.width - 52.0f, winSize.height - 5.0f });
     addChild(m_countLabel, 5);
 
-    auto list = GJListLayer::create(nullptr, "", { 0, 0, 0, 180 }, 356.0f, 190.0f, 0);
+    auto list = GJListLayer::create(nullptr, "", { 170, 125, 80, 220 }, 356.0f, 190.0f, 0);
     list->setPosition({ (winSize.width - list->getContentSize().width) / 2.0f, 45.0f });
     list->setID("integrated-list-container");
     addChild(list, 2);
@@ -97,19 +99,19 @@ bool IntegratedListLayer::init() {
     auto objectivesLabel = CCLabelBMFont::create("Objectifs", "goldFont.fnt");
     objectivesLabel->setScale(0.55f);
     auto objectivesButton = CCMenuItemSpriteExtra::create(objectivesLabel, this, menu_selector(IntegratedListLayer::onObjectives));
-    objectivesButton->setPosition({ center - 105.0f, 45.0f });
+    objectivesButton->setPosition({ center - 105.0f, 41.0f });
     menu->addChild(objectivesButton);
 
     auto hardestLabel = CCLabelBMFont::create("Hardest", "goldFont.fnt");
     hardestLabel->setScale(0.55f);
     auto hardestButton = CCMenuItemSpriteExtra::create(hardestLabel, this, menu_selector(IntegratedListLayer::onHardest));
-    hardestButton->setPosition({ center, 45.0f });
+    hardestButton->setPosition({ center, 41.0f });
     menu->addChild(hardestButton);
 
     auto hardestAllLabel = CCLabelBMFont::create("Hardest All", "goldFont.fnt");
     hardestAllLabel->setScale(0.55f);
     auto hardestAllButton = CCMenuItemSpriteExtra::create(hardestAllLabel, this, menu_selector(IntegratedListLayer::onHardestAll));
-    hardestAllButton->setPosition({ center + 105.0f, 45.0f });
+    hardestAllButton->setPosition({ center + 105.0f, 41.0f });
     menu->addChild(hardestAllButton);
 
     auto prevSprite = CCSprite::createWithSpriteFrameName("GJ_arrow_03_001.png");
@@ -132,6 +134,7 @@ bool IntegratedListLayer::init() {
     m_loadingCircle->setParentLayer(this);
     m_loadingCircle->show();
 
+    IntegratedListProgress::active = true;
     updateTabButtons();
     setKeypadEnabled(true);
     setKeyboardEnabled(true);
@@ -202,6 +205,16 @@ void IntegratedListLayer::populateList() {
 
     m_pageLabel->setString(fmt::format("{}", m_page + 1).c_str());
     m_countLabel->setString(fmt::format("{} niveaux", m_visibleIDs.size()).c_str());
+
+    IntegratedListProgress::ranks.clear();
+    for (size_t i = 0; i < m_visibleIDs.size(); ++i) {
+        try {
+            auto id = std::stoi(m_visibleIDs[i]);
+            IntegratedListProgress::ranks[id] = static_cast<int>(i + 1);
+        }
+        catch (...) {
+        }
+    }
 
     if (m_visibleIDs.empty()) {
         if (auto oldList = m_listContainer->getChildByID("list-view")) oldList->removeFromParentAndCleanup(true);
@@ -302,6 +315,8 @@ void IntegratedListLayer::keyDown(enumKeyCodes key, double timestamp) {
 }
 
 IntegratedListLayer::~IntegratedListLayer() {
+    IntegratedListProgress::active = false;
+    IntegratedListProgress::ranks.clear();
     auto manager = GameLevelManager::get();
     if (manager->m_levelManagerDelegate == this) manager->m_levelManagerDelegate = nullptr;
 }
