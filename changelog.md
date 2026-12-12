@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.1.7
+- Fixed the logo to be in 1:1 ratio.
+
 ## v0.1.6
 - Fixed the list rank and website progress display on online level cells.
 - Moved the rank and progress label above the level's native rank area.
