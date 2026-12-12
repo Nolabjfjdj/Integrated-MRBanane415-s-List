@@ -1,10 +1,14 @@
 # Changelog
 
+## v0.1.6
+- Fixed the list rank and website progress display on online level cells.
+- Moved the rank and progress label above the level's native rank area.
+
 ## v0.1.5
 - Lowered the Objectifs, Hardest, and Hardest All category buttons slightly.
 - Changed the page background from gray to yellow.
 - Changed the level table background to light brown.
-- Added each level's local normal-mode best percentage and its position in the selected list.
+- Added each level's website progress percentage and its position in the selected list.
 
 ## v0.1.4
 - Moved the active tab title slightly closer to the main page title.
