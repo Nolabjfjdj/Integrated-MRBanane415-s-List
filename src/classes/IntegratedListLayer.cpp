@@ -170,7 +170,7 @@ void IntegratedListLayer::loadData() {
                     auto id = entry.get<std::string>("levelId");
                     if (!id.isOk() || id.unwrap().empty()) continue;
                     ids.push_back(id.unwrap());
-                    auto progress = entry.get<int>("progress");
+                    auto progress = entry.get<double>("progress");
                     if (progress.isOk()) {
                         try {
                             IntegratedListProgress::progress[std::stoi(id.unwrap())] = progress.unwrap();
