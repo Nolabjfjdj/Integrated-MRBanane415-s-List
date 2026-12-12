@@ -1,4 +1,5 @@
 #include "../IntegratedListProgress.hpp"
+#include <Geode/Geode.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
 
