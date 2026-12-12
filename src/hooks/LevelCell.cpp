@@ -15,7 +15,7 @@ class $modify(IntegratedListLevelCell, LevelCell) {
             oldLabel->removeFromParentAndCleanup(true);
         }
 
-        auto id = level->m_levelID.random - level->m_levelID.seed;
+        auto id = level->m_levelID.value();
         auto found = IntegratedListProgress::ranks.find(id);
         if (found == IntegratedListProgress::ranks.end()) return;
 
