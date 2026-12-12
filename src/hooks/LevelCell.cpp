@@ -6,28 +6,32 @@
 using namespace geode::prelude;
 
 class $modify(IntegratedListLevelCell, LevelCell) {
-    void loadFromLevel(GJGameLevel* level) {
-        LevelCell::loadFromLevel(level);
+    void loadCustomLevelCell() {
+        LevelCell::loadCustomLevelCell();
 
-        if (!IntegratedListProgress::active || !level) return;
+        if (!IntegratedListProgress::active || !m_level || !m_mainLayer) return;
 
-        if (auto oldLabel = getChildByID("integrated-list-progress")) {
+        if (auto oldLabel = m_mainLayer->getChildByID("integrated-list-progress")) {
             oldLabel->removeFromParentAndCleanup(true);
         }
 
-        auto id = level->m_levelID.value();
+        auto id = m_level->m_levelID.value();
         auto found = IntegratedListProgress::ranks.find(id);
         if (found == IntegratedListProgress::ranks.end()) return;
 
         auto websiteProgress = IntegratedListProgress::progress.find(id);
         auto labelText = websiteProgress != IntegratedListProgress::progress.end()
-            ? fmt::format("#{}  {}%", found->second, websiteProgress->second)
+            ? fmt::format("#{}  {:g}%", found->second, websiteProgress->second)
             : fmt::format("#{}", found->second);
+
         auto label = CCLabelBMFont::create(labelText.c_str(), "bigFont.fnt");
         label->setID("integrated-list-progress");
         label->setAnchorPoint({ 1.0f, 0.5f });
         label->setScale(0.36f);
-        label->setPosition({ getContentSize().width - 8.0f, getContentSize().height / 2.0f });
-        addChild(label, 100);
+        label->setPosition({
+            m_mainLayer->getContentSize().width - 8.0f,
+            m_mainLayer->getContentSize().height - 13.0f
+        });
+        m_mainLayer->addChild(label, 100);
     }
 };
