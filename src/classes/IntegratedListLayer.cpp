@@ -161,20 +161,30 @@ void IntegratedListLayer::loadData() {
             }
 
             auto root = json.unwrap();
-            auto readIDs = [](matjson::Value const& value, const char* key, bool directIDs) {
+            IntegratedListProgress::progress.clear();
+            auto readIDs = [](matjson::Value const& value, const char* key) {
                 std::vector<std::string> ids;
                 auto entries = value.get<std::vector<matjson::Value>>(key);
                 if (!entries.isOk()) return ids;
                 for (auto const& entry : entries.unwrap()) {
-                    auto id = entry.get<std::string>(directIDs ? "levelId" : "levelId");
-                    if (id.isOk() && !id.unwrap().empty()) ids.push_back(id.unwrap());
+                    auto id = entry.get<std::string>("levelId");
+                    if (!id.isOk() || id.unwrap().empty()) continue;
+                    ids.push_back(id.unwrap());
+                    auto progress = entry.get<int>("progress");
+                    if (progress.isOk()) {
+                        try {
+                            IntegratedListProgress::progress[std::stoi(id.unwrap())] = progress.unwrap();
+                        }
+                        catch (...) {
+                        }
+                    }
                 }
                 return ids;
             };
 
-            m_objectives = readIDs(root, "objectives", true);
-            m_hardest = readIDs(root, "hardest", false);
-            m_hardestAll = readIDs(root, "hardestAll", false);
+            m_objectives = readIDs(root, "objectives");
+            m_hardest = readIDs(root, "hardest");
+            m_hardestAll = readIDs(root, "hardestAll");
             setTab(m_tab);
         }
     );
