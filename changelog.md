@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.4
+- Moved the active tab title slightly closer to the main page title.
+- Reduced the level-search entry button and changed its icon to a circular shape.
+
 ## v0.1.3
 - Added automatic GitHub Releases update checks.
 - Added the "Check for updates" setting, enabled by default.
