@@ -1,5 +1,5 @@
 #include "IntegratedListLayer.hpp"
-#include "IntegratedListProgress.hpp"
+#include "../IntegratedListProgress.hpp"
 #include <Geode/binding/CustomListView.hpp>
 #include <Geode/binding/GameLevelManager.hpp>
 #include <Geode/binding/GJListLayer.hpp>
