@@ -1,6 +1,8 @@
 #include "../IntegratedMRBanane415List.hpp"
 #include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/modify/LevelSearchLayer.hpp>
+#include <Geode/cocos/draw_nodes/CCDrawNode.h>
+#include <Geode/cocos/misc_nodes/CCClippingNode.h>
 #include <Geode/ui/BasedButtonSprite.hpp>
 
 using namespace geode::prelude;
@@ -15,7 +17,7 @@ class $modify(MRBanane415LevelSearchLayer, LevelSearchLayer) {
 
         constexpr float iconSize = 24.0f;
         auto textureSize = icon->getContentSize();
-        auto maxDimension = std::max(textureSize.width, textureSize.height);
+        auto maxDimension = textureSize.width > textureSize.height ? textureSize.width : textureSize.height;
         if (maxDimension <= 0.0f) return true;
         icon->setScale(iconSize / maxDimension);
 
