@@ -327,6 +327,7 @@ void IntegratedListLayer::keyDown(enumKeyCodes key, double timestamp) {
 IntegratedListLayer::~IntegratedListLayer() {
     IntegratedListProgress::active = false;
     IntegratedListProgress::ranks.clear();
+    IntegratedListProgress::progress.clear();
     auto manager = GameLevelManager::get();
     if (manager->m_levelManagerDelegate == this) manager->m_levelManagerDelegate = nullptr;
 }
