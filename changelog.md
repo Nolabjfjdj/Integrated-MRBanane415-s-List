@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.8
+- Reworked the level-search entry button to use Geode's circular button sprite with the mod logo.
+- Added a warning when the target menu for the entry button cannot be found.
+
 ## v0.1.7
 - Fixed the logo to be in 1:1 ratio.
 
