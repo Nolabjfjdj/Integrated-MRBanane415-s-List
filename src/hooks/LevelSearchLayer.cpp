@@ -15,7 +15,7 @@ class $modify(MRBanane415LevelSearchLayer, LevelSearchLayer) {
             return true;
         }
 
-        buttonSprite->setTopRelativeScale(0.05f);
+        buttonSprite->setTopRelativeScale(0.1f);
         buttonSprite->setScale(0.8f);
 
         auto button = CCMenuItemSpriteExtra::create(
